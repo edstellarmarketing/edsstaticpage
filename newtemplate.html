@@ -1,0 +1,2681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edstellar AI Academy — Page Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Sora:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1628;
+    --navy-soft: #14233D;
+    --navy-deep: #050D1A;
+    --lime: #C8F135;
+    --lime-soft: #E4F89A;
+    --ink: #0A1628;
+    --paper: #FAFAF7;
+    --paper-warm: #F2F0E8;
+    --paper-cream: #EDE9DD;
+    --paper-tint: #FFFFFF;
+    --rule: rgba(10, 22, 40, 0.12);
+    --rule-strong: rgba(10, 22, 40, 0.22);
+    --muted: rgba(10, 22, 40, 0.6);
+    --muted-soft: rgba(10, 22, 40, 0.45);
+
+    --serif: 'Cormorant Garamond', 'Georgia', serif;
+    --display: 'Sora', sans-serif;
+    --body: 'DM Sans', -apple-system, sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--body);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.65;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--lime); color: var(--navy); }
+
+  /* TOP NAV */
+  nav.site {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(250, 250, 247, 0.96);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--rule);
+    padding: 18px 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  @media (max-width: 768px) { nav.site { padding: 14px 24px; } }
+
+  nav.site .brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  nav.site .brand .main {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+  }
+  nav.site .brand .sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 1px;
+    letter-spacing: 0;
+  }
+  @media (max-width: 768px) { nav.site .brand .sub { display: none; } }
+
+  /* CONTAINERS */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 56px; width: 100%; }
+  .container-narrow { max-width: 920px; margin: 0 auto; padding: 0 56px; width: 100%; }
+  @media (max-width: 768px) {
+    .container, .container-narrow { padding: 0 24px; }
+  }
+
+  /* HERO background */
+  .hero {
+    background: var(--paper-cream);
+    color: var(--ink);
+    padding: 160px 0 100px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--rule);
+    min-height: 70vh;
+  }
+  @media (max-width: 768px) { .hero { padding: 130px 0 70px; } }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 55%;
+    height: 100%;
+    background: radial-gradient(ellipse at top right, rgba(200,241,53,0.10), transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 80px;
+    align-items: center;
+  }
+  @media (max-width: 1100px) { .hero-inner { grid-template-columns: 1fr; gap: 130px; } }
+
+  .hero-content {
+    min-width: 0;
+    position: relative;
+    /* boundary of the left-side content area */
+    outline: 1px dashed var(--rule-strong);
+    outline-offset: 8px;
+  }
+  .hero-content::after {
+    content: 'LEFT · ~580px max (1.15fr)\A Mode · Text only (headline + lede + buttons)\A Headline · Sora 600 · 38–64px · ≤ 55 chars\A Accent (em) · Cormorant italic 500\A Lede · DM Sans 16–19px · ≤ 160 chars\A Buttons · DM Sans 600/500 14px · ≤ 22 chars';
+    white-space: pre;
+    position: absolute;
+    top: calc(100% + 18px);
+    left: 0;
+    font-family: var(--mono);
+    font-size: 9px;
+    line-height: 1.9;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted-soft);
+  }
+
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 1 / 1.1;
+    max-width: 460px;
+    width: 100%;
+    margin-left: auto;
+    margin-top: 36px;
+    /* boundary of the right-side content area */
+    outline: 1px dashed var(--rule-strong);
+    outline-offset: 8px;
+  }
+  .hero-visual::after {
+    content: 'RIGHT · max 460 × 506 (0.85fr) · ratio 1 : 1.1\A Mode · Visual slot — framework graphic / infographic / icon set / stock image\A Flexible — content varies per page\A Must fit within the wrapper bounds\A Colors · navy / lime / paper only\A Fonts · Sora · Cormorant · DM Sans · DM Mono';
+    white-space: pre;
+    position: absolute;
+    top: calc(100% + 18px);
+    left: 0;
+    font-family: var(--mono);
+    font-size: 9px;
+    line-height: 1.9;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted-soft);
+    text-align: left;
+  }
+  @media (max-width: 1100px) {
+    .hero-visual { margin: 36px auto 0; max-width: 380px; }
+  }
+  @media (max-width: 600px) {
+    .hero-visual { max-width: 100%; aspect-ratio: 1 / 1.15; }
+  }
+
+  .hero-headline {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(38px, 4.4vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    margin-bottom: 32px;
+    max-width: 100%;
+    color: var(--ink);
+  }
+  .hero-headline em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+  }
+  .hero-headline .ampersand {
+    font-family: var(--serif);
+    font-style: italic;
+    color: rgba(10,22,40,0.45);
+    font-weight: 400;
+  }
+
+  .hero-lede {
+    font-family: var(--body);
+    font-weight: 400;
+    font-size: clamp(16px, 1.4vw, 19px);
+    line-height: 1.65;
+    max-width: 100%;
+    color: var(--muted);
+    margin-bottom: 48px;
+    letter-spacing: -0.005em;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--navy);
+    color: var(--lime);
+    padding: 16px 28px;
+    border-radius: 100px;
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: -0.005em;
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(10,22,40,0.15); color: var(--lime); }
+  .btn-primary .arrow { font-size: 16px; }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    padding: 16px 24px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 100px;
+    font-family: var(--body);
+    font-weight: 500;
+    font-size: 14px;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--navy); background: rgba(10,22,40,0.04); }
+
+  .hero-visual .hv-eyebrow {
+    position: absolute;
+    top: -28px;
+    left: 0;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    z-index: 2;
+  }
+  .hero-visual svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* SECTION BASES */
+  section.block {
+    padding: 130px 0;
+    position: relative;
+    border-bottom: 1px solid var(--rule);
+    min-height: 50vh;
+  }
+  @media (max-width: 768px) { section.block { padding: 80px 0; } }
+  section.dark {
+    background: var(--navy);
+    color: var(--paper);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  section.warm {
+    background: var(--paper-warm);
+  }
+  /* subtle tint to separate adjacent same-colour sections */
+  section.block.tinted { background: var(--paper-tint); }
+  /* subtle dark variation to separate adjacent dark sections */
+  section.block.dark.tinted { background: #0D1A2E; }
+
+  /* DEV GUIDE HELPERS (boundaries + annotations) */
+  .dev-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .dev-note {
+    font-family: var(--mono);
+    font-size: 9px;
+    line-height: 1.9;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: pre-line;
+  }
+  .dev-label.on-dark, .dev-note.on-dark { color: rgba(250,250,247,0.5); }
+  .dev-label.on-light, .dev-note.on-light { color: var(--muted-soft); }
+
+  /* IMPACT BAND background */
+  .impact-band {
+    background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .impact-band .dev-label { padding: 26px 0 4px; }
+  .impact-band .dev-note { padding: 22px 0 34px; }
+
+  /* IMPACT BAND content */
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  @media (max-width: 900px) { .impact-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .impact-grid { grid-template-columns: 1fr; } }
+  .impact-cell {
+    padding: 44px 32px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    outline: 1px dashed rgba(255,255,255,0.18);
+    outline-offset: -1px;
+  }
+  .impact-cell:last-child { border-right: none; }
+  @media (max-width: 900px) {
+    .impact-cell:nth-child(2) { border-right: none; }
+    .impact-cell { border-bottom: 1px solid rgba(255,255,255,0.1); }
+  }
+  .impact-cell .impact-key {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lime);
+    font-weight: 500;
+    margin-bottom: 14px;
+    line-height: 1.4;
+  }
+  .impact-cell .impact-desc {
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(250,250,247,0.72);
+  }
+
+  /* SHARED BLOCK HEADER (sec-mark / headline / lede) */
+  .sec-mark {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-weight: 500;
+  }
+  .sec-mark .roman {
+    font-family: var(--serif);
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--muted-soft);
+    font-size: 16px;
+  }
+  .sec-headline {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(30px, 4vw, 52px);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 28px;
+    max-width: 880px;
+    color: var(--ink);
+  }
+  .sec-headline em { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: -0.01em; }
+  .sec-lede {
+    font-family: var(--body);
+    font-weight: 400;
+    font-size: clamp(15px, 1.2vw, 17px);
+    line-height: 1.7;
+    max-width: 720px;
+    color: var(--muted);
+    margin-bottom: 64px;
+    letter-spacing: -0.005em;
+  }
+
+  /* MANDATE split */
+  .mandate-split {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 100px;
+    align-items: start;
+  }
+  @media (max-width: 1000px) { .mandate-split { grid-template-columns: 1fr; gap: 48px; } }
+  .mandate-quote {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(22px, 2.6vw, 30px);
+    line-height: 1.35;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    padding-left: 32px;
+    border-left: 2px solid var(--lime);
+    margin-bottom: 32px;
+  }
+  .mandate-attribution {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-left: 32px;
+  }
+  .mandate-points { list-style: none; }
+  .mandate-points li {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 32px;
+    align-items: baseline;
+  }
+  .mandate-points li:first-child { padding-top: 0; }
+  .mandate-points li .stat {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 44px;
+    color: var(--navy);
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+  .mandate-points li .body {
+    font-family: var(--body);
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  .mandate-points li .body strong {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-style: italic;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 17px;
+    color: var(--navy);
+  }
+
+  /* dev boundaries — mandate columns (paper bg) */
+  .mandate-col-l, .mandate-split .mandate-points {
+    outline: 1px dashed var(--rule-strong);
+    outline-offset: 12px;
+  }
+  .block .dev-note { padding-top: 30px; }
+
+  /* DARK BLOCK header overrides */
+  section.dark .sec-mark { color: rgba(250,250,247,0.6); }
+  section.dark .sec-mark .roman { color: rgba(250,250,247,0.4); }
+  section.dark .sec-headline { color: var(--paper); }
+  section.dark .sec-lede { color: rgba(250,250,247,0.78); }
+  section.dark .dev-note { padding-top: 30px; }
+
+  /* WHAT grid (3-col bordered) */
+  .what-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    border-left: 1px solid rgba(255,255,255,0.15);
+  }
+  @media (max-width: 900px) { .what-grid { grid-template-columns: 1fr; } }
+  .what-cell {
+    padding: 40px 36px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    outline: 1px dashed rgba(255,255,255,0.18);
+    outline-offset: -1px;
+  }
+  .what-cell .label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .what-cell .title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 24px;
+    color: var(--paper);
+    margin-bottom: 14px;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .what-cell .body {
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.65;
+    color: rgba(250,250,247,0.75);
+  }
+
+  /* DEPTH note (light callout inside dark) */
+  .depth-note {
+    margin-top: 40px;
+    padding: 32px 36px;
+    background: var(--paper-warm);
+    border-left: 3px solid var(--lime);
+    border-radius: 0 4px 4px 0;
+  }
+  .depth-note .depth-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .depth-note .depth-body {
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .depth-note .depth-body strong { font-weight: 600; }
+
+  /* ACQ framework block */
+  .acq-block {
+    background: var(--paper-warm);
+    padding: 64px;
+    border-radius: 4px;
+    margin-top: 24px;
+    border-left: 3px solid var(--lime);
+    position: relative;
+  }
+  @media (max-width: 768px) { .acq-block { padding: 36px 28px; } }
+  .acq-mark {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+  .acq-title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(28px, 3.4vw, 42px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+    color: var(--ink);
+  }
+  .acq-title em { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: -0.015em; }
+  .acq-explainer {
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 720px;
+    margin-bottom: 40px;
+  }
+  .acq-explainer strong { color: var(--ink); font-weight: 600; }
+  .acq-dimensions {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+  }
+  @media (max-width: 1400px) { .acq-dimensions { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 900px) { .acq-dimensions { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 500px) { .acq-dimensions { grid-template-columns: 1fr; } }
+  .acq-dim {
+    background: var(--paper);
+    padding: 28px 24px;
+    border-top: 2px solid var(--lime);
+    outline: 1px dashed var(--rule-strong);
+    outline-offset: -1px;
+  }
+  .acq-dim .dim-num {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 32px;
+    color: var(--lime);
+    letter-spacing: -0.025em;
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+  .acq-dim .dim-name {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+  .acq-dim .dim-desc {
+    font-family: var(--body);
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .acq-dim .dim-measure {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+  }
+  .acq-dim .dim-measure-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .acq-dim .dim-measure-list { list-style: none; padding: 0; margin: 0; }
+  .acq-dim .dim-measure-list li {
+    font-family: var(--body);
+    font-size: 11.5px;
+    color: var(--ink);
+    line-height: 1.45;
+    padding: 4px 0 4px 14px;
+    position: relative;
+  }
+  .acq-dim .dim-measure-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 6px;
+    height: 1px;
+    background: var(--lime);
+  }
+  .acq-dim .dim-footnote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+  }
+  /* dev boundary — acq callout */
+  .acq-block { outline: 1px dashed var(--rule-strong); outline-offset: 10px; }
+
+  /* INDICES grid (research cards) */
+  .indices-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 32px;
+  }
+  @media (max-width: 900px) { .indices-grid { grid-template-columns: 1fr; } }
+  .index-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 44px 36px;
+    border-radius: 4px;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    outline: 1px dashed var(--rule-strong);
+    outline-offset: -1px;
+  }
+  .index-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(10,22,40,0.06); }
+  .index-card.featured {
+    background: var(--paper-warm);
+    border-color: var(--rule-strong);
+    border-left: 3px solid var(--lime);
+  }
+  .index-card .index-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--rule-strong);
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-weight: 500;
+    margin-bottom: 28px;
+  }
+  .index-card.featured .index-tag { color: var(--lime); background: var(--navy); border-color: var(--navy); }
+  .index-card .index-tag .dot { width: 6px; height: 6px; background: var(--muted); border-radius: 50%; }
+  .index-card.featured .index-tag .dot { background: var(--lime); }
+  .index-card .index-roman {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-style: italic;
+    font-size: 36px;
+    color: var(--lime);
+    line-height: 1;
+    margin-bottom: 18px;
+    letter-spacing: -0.02em;
+  }
+  .index-card .index-name {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 24px;
+    color: var(--ink);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin-bottom: 10px;
+  }
+  .index-card .index-frequency {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .index-card .index-body {
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--muted);
+    flex-grow: 1;
+  }
+  .index-card .index-body strong { font-family: var(--serif); font-weight: 500; font-style: italic; color: var(--ink); }
+  .index-card .index-measures {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.9;
+  }
+  .indices-footnote {
+    margin-top: 36px;
+    padding: 26px 32px;
+    background: var(--paper-warm);
+    border-left: 2px solid var(--lime);
+    border-radius: 0 4px 4px 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink);
+    max-width: 880px;
+    outline: 1px dashed var(--rule-strong);
+    outline-offset: 8px;
+  }
+  .indices-footnote strong { font-style: normal; font-weight: 600; }
+
+  /* AUDIENCE grid (role cards) */
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    margin-top: 24px;
+    background: var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  @media (max-width: 1100px) { .audience-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .audience-grid { grid-template-columns: 1fr; } }
+  .audience-card {
+    background: var(--paper);
+    padding: 36px 26px;
+    transition: background 0.3s;
+    outline: 1px dashed var(--rule-strong);
+    outline-offset: -1px;
+  }
+  .audience-card:hover { background: var(--paper-warm); }
+  .audience-card .roman {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-style: italic;
+    font-size: 28px;
+    color: var(--lime);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .audience-card .role {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 19px;
+    color: var(--ink);
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .audience-card .scope {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .audience-card .body {
+    font-family: var(--body);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  /* BOT flow (3-step engagement model) */
+  .bot-flow {
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr 60px 1fr;
+    gap: 0;
+    align-items: stretch;
+    margin-top: 32px;
+  }
+  @media (max-width: 900px) {
+    .bot-flow { grid-template-columns: 1fr; }
+    .bot-arrow { display: none !important; }
+  }
+  .bot-step {
+    background: rgba(255,255,255,0.04);
+    padding: 44px 36px;
+    border-radius: 4px;
+    border-top: 2px solid var(--lime);
+    outline: 1px dashed rgba(255,255,255,0.18);
+    outline-offset: -1px;
+  }
+  .bot-step.featured {
+    background: var(--lime);
+    color: var(--navy);
+    border-top-color: var(--navy);
+  }
+  .bot-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--lime);
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 300;
+  }
+  .bot-step .b-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lime);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .bot-step.featured .b-num { color: var(--navy); }
+  .bot-step .b-verb {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 48px;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 8px;
+    color: var(--paper);
+  }
+  .bot-step.featured .b-verb { color: var(--navy); }
+  .bot-step .b-period {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(250,250,247,0.6);
+    margin-bottom: 24px;
+  }
+  .bot-step.featured .b-period { color: rgba(10,22,40,0.65); }
+  .bot-step .b-desc {
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.65;
+    color: rgba(250,250,247,0.78);
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .bot-step.featured .b-desc { color: var(--navy); border-color: rgba(10,22,40,0.18); }
+
+  /* PATHS academic (curriculum cards) */
+  .paths-academic {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 32px;
+  }
+  @media (max-width: 900px) { .paths-academic { grid-template-columns: 1fr; } }
+  .path-academic {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 44px 36px;
+    border-radius: 4px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    outline: 1px dashed var(--rule-strong);
+    outline-offset: -1px;
+  }
+  .path-academic:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(10,22,40,0.06); }
+  .path-academic.featured {
+    background: var(--navy);
+    color: var(--paper);
+    border-color: var(--navy);
+  }
+  .path-academic .level-pill {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--rule-strong);
+    padding: 4px 10px;
+    border-radius: 100px;
+    font-weight: 500;
+    margin-bottom: 26px;
+  }
+  .path-academic.featured .level-pill { color: var(--navy); background: var(--lime); border-color: var(--lime); }
+  .path-academic .roman {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-style: italic;
+    font-size: 36px;
+    color: var(--lime);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+  .path-academic .path-name {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 26px;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
+  .path-academic.featured .path-name { color: var(--paper); }
+  .path-academic .path-audience {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .path-academic.featured .path-audience { color: rgba(250,250,247,0.6); }
+  .path-academic .path-body {
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--muted);
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .path-academic.featured .path-body { color: rgba(250,250,247,0.78); border-color: rgba(255,255,255,0.15); }
+  .path-academic .module-summary {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 2;
+  }
+  .path-academic.featured .module-summary { color: rgba(250,250,247,0.7); }
+
+  /* INDUSTRIES grid (sector cells) */
+  .industries-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 24px;
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+  }
+  @media (max-width: 900px) { .industries-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .industries-grid { grid-template-columns: 1fr; } }
+  .industry-cell {
+    padding: 34px 30px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    transition: background 0.2s;
+    outline: 1px dashed var(--rule-strong);
+    outline-offset: -1px;
+  }
+  .industry-cell:hover { background: var(--paper-warm); }
+  .industry-cell .ind-name {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 19px;
+    color: var(--ink);
+    margin-bottom: 12px;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+  .industry-cell .ind-body {
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  /* MODES grid (delivery cards w/ stat) */
+  .modes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    margin-top: 32px;
+    background: var(--rule);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  @media (max-width: 900px) { .modes-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 500px) { .modes-grid { grid-template-columns: 1fr; } }
+  .mode-card {
+    background: var(--paper);
+    padding: 32px 28px;
+    outline: 1px dashed var(--rule-strong);
+    outline-offset: -1px;
+  }
+  .mode-card .mode-pct {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 36px;
+    color: var(--lime);
+    letter-spacing: -0.025em;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .mode-card .mode-of {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 22px;
+  }
+  .mode-card .mode-name {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 19px;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  .mode-card .mode-desc {
+    font-family: var(--body);
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  /* TIMELINE (engagement journey rows) */
+  .timeline {
+    margin-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .timeline-row {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 36px;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    align-items: baseline;
+    outline: 1px dashed rgba(255,255,255,0.18);
+    outline-offset: 6px;
+  }
+  @media (max-width: 800px) { .timeline-row { grid-template-columns: 1fr; gap: 8px; padding: 22px 0; } }
+  .timeline-row .phase-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lime);
+    background: rgba(200,241,53,0.08);
+    border: 1px solid rgba(200,241,53,0.2);
+    padding: 6px 12px;
+    border-radius: 100px;
+    align-self: start;
+    display: inline-block;
+    font-weight: 500;
+  }
+  .timeline-row .body {
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.65;
+    color: rgba(250,250,247,0.78);
+  }
+  .timeline-row .body strong {
+    font-family: var(--display);
+    font-weight: 600;
+    color: var(--paper);
+    display: block;
+    margin-bottom: 5px;
+    font-size: 17px;
+    letter-spacing: -0.01em;
+  }
+
+  /* FACULTY bench (intro + arch grid + note) */
+  .bench-intro {
+    background: rgba(255,255,255,0.04);
+    border-left: 2px solid var(--lime);
+    padding: 32px 36px;
+    border-radius: 0 4px 4px 0;
+    margin-bottom: 40px;
+    max-width: 880px;
+  }
+  @media (max-width: 700px) { .bench-intro { padding: 24px 24px; } }
+  .bench-intro .bi-title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--paper);
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+  }
+  .bench-intro .bi-body {
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(250,250,247,0.75);
+  }
+  .bench-arch-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 24px;
+  }
+  @media (max-width: 800px) { .bench-arch-grid { grid-template-columns: 1fr; } }
+  .bench-card {
+    background: rgba(255,255,255,0.04);
+    padding: 36px 32px;
+    border-radius: 4px;
+    border-left: 2px solid var(--lime);
+    outline: 1px dashed rgba(255,255,255,0.18);
+    outline-offset: -1px;
+  }
+  .bench-card.featured {
+    background: var(--paper);
+    color: var(--ink);
+    border-left-color: var(--lime);
+  }
+  .bench-card .roman {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-style: italic;
+    font-size: 24px;
+    color: var(--lime);
+    line-height: 1;
+    margin-bottom: 16px;
+    letter-spacing: -0.015em;
+  }
+  .bench-card.featured .roman { color: var(--navy); }
+  .bench-card .layer {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(250,250,247,0.6);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .bench-card.featured .layer { color: var(--muted); }
+  .bench-card .role {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 22px;
+    color: var(--paper);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .bench-card.featured .role { color: var(--ink); }
+  .bench-card .count {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(250,250,247,0.6);
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
+  .bench-card.featured .count { color: var(--muted); border-color: var(--rule); }
+  .bench-card .desc {
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(250,250,247,0.78);
+    margin-bottom: 20px;
+  }
+  .bench-card.featured .desc { color: var(--muted); }
+  .bench-card .desc em { font-family: var(--serif); font-style: italic; font-weight: 500; color: var(--lime); }
+  .bench-card.featured .desc em { color: var(--navy); }
+  .bench-card .creds {
+    list-style: none;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 16px;
+  }
+  .bench-card.featured .creds { border-color: var(--rule); }
+  .bench-card .creds li {
+    font-family: var(--body);
+    font-size: 12px;
+    line-height: 1.55;
+    padding: 6px 0 6px 16px;
+    position: relative;
+    color: rgba(250,250,247,0.7);
+  }
+  .bench-card.featured .creds li { color: var(--muted); }
+  .bench-card .creds li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 13px;
+    width: 8px; height: 1px;
+    background: var(--lime);
+  }
+  .bench-note {
+    margin-top: 36px;
+    padding: 26px 32px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 4px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.6;
+    color: rgba(250,250,247,0.85);
+    max-width: 880px;
+  }
+  .bench-note strong { font-style: normal; font-weight: 600; color: var(--paper); }
+
+  /* STANDARD block (certification panel) */
+  .standard-block {
+    background: var(--paper);
+    padding: 80px 56px;
+    border-radius: 4px;
+    margin-top: 24px;
+    border: 1px solid var(--rule);
+    position: relative;
+    overflow: hidden;
+    outline: 1px dashed var(--rule-strong);
+    outline-offset: 10px;
+  }
+  @media (max-width: 768px) { .standard-block { padding: 48px 28px; } }
+  .standard-block::after {
+    content: '';
+    position: absolute;
+    top: -180px; right: -150px;
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, rgba(200,241,53,0.18), transparent 65%);
+    pointer-events: none;
+  }
+  .standard-emblem {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 18px;
+    border: 1px solid var(--navy);
+    border-radius: 100px;
+    margin-bottom: 28px;
+    background: var(--paper-warm);
+  }
+  .standard-emblem .dot { width: 8px; height: 8px; background: var(--lime); border-radius: 50%; }
+  .standard-emblem .text {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .standard-block .s-title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(24px, 2.6vw, 34px);
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    max-width: 800px;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+  .standard-block .s-title em { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: -0.015em; }
+  .standard-block .s-sub {
+    font-family: var(--body);
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.65;
+    max-width: 720px;
+    position: relative;
+    z-index: 2;
+  }
+  .standard-dims {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-top: 44px;
+    position: relative;
+    z-index: 2;
+  }
+  @media (max-width: 1000px) { .standard-dims { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .standard-dims { grid-template-columns: 1fr; } }
+  .standard-dim {
+    background: var(--paper-warm);
+    padding: 22px 20px;
+    border-radius: 4px;
+    border-left: 2px solid var(--lime);
+  }
+  .standard-dim .roman {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .standard-dim .name {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  .standard-dim .desc {
+    font-family: var(--body);
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* BENEFITS split (two columns of numbered points) */
+  .benefits-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-top: 32px;
+  }
+  @media (max-width: 900px) { .benefits-split { grid-template-columns: 1fr; gap: 32px; } }
+  .benefit-col {
+    background: var(--paper-warm);
+    padding: 48px 40px;
+    border-radius: 4px;
+    border-top: 3px solid var(--lime);
+    outline: 1px dashed var(--rule-strong);
+    outline-offset: -1px;
+  }
+  @media (max-width: 768px) { .benefit-col { padding: 36px 28px; } }
+  .benefit-col .col-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .benefit-col .col-title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 26px;
+    color: var(--ink);
+    margin-bottom: 26px;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+  .benefit-col ul { list-style: none; }
+  .benefit-col li {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 16px;
+    align-items: baseline;
+  }
+  .benefit-col li:last-child { border-bottom: none; }
+  .benefit-col li .n {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--lime);
+    background: var(--navy);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .benefit-col li .body {
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  .benefit-col li .body strong {
+    font-family: var(--display);
+    font-weight: 600;
+    color: var(--navy);
+    display: block;
+    margin-bottom: 3px;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+  }
+
+  /* ADVISORY COUNCIL (centred frame) */
+  .council-frame {
+    background: var(--paper-cream);
+    padding: 64px 56px;
+    border-radius: 4px;
+    margin-top: 24px;
+    text-align: center;
+    outline: 1px dashed var(--rule-strong);
+    outline-offset: 10px;
+  }
+  @media (max-width: 768px) { .council-frame { padding: 40px 28px; } }
+  .council-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+  .council-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(22px, 2.4vw, 30px);
+    line-height: 1.3;
+    color: var(--ink);
+    max-width: 760px;
+    margin: 0 auto 24px;
+    letter-spacing: -0.01em;
+  }
+  .council-body {
+    font-family: var(--body);
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* APPLY content (CTA) */
+  .apply-inner { position: relative; z-index: 2; max-width: 980px; }
+  .apply-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 28px;
+    font-weight: 500;
+  }
+  .apply h2 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(32px, 4.4vw, 56px);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 28px;
+    color: var(--paper);
+  }
+  .apply h2 em { font-family: var(--serif); font-style: italic; font-weight: 500; color: var(--lime); letter-spacing: -0.015em; }
+  .apply p {
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.65;
+    color: rgba(250,250,247,0.82);
+    margin-bottom: 48px;
+    max-width: 680px;
+  }
+  .apply-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 880px;
+  }
+  @media (max-width: 800px) { .apply-actions { grid-template-columns: 1fr; } }
+  .apply-action {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 28px 24px;
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--paper);
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    display: block;
+    outline: 1px dashed rgba(255,255,255,0.18);
+    outline-offset: -1px;
+  }
+  .apply-action:hover { background: rgba(200,241,53,0.06); border-color: var(--lime); transform: translateY(-2px); }
+  .apply-action .num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 28px;
+    color: var(--lime);
+    line-height: 1;
+    margin-bottom: 18px;
+    letter-spacing: -0.02em;
+  }
+  .apply-action .title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 19px;
+    color: var(--paper);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .apply-action .desc {
+    font-family: var(--body);
+    font-size: 13px;
+    color: rgba(250,250,247,0.7);
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .apply-action .arrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lime);
+    font-weight: 500;
+  }
+  .apply .dev-note { margin-top: 44px; }
+
+  /* FOOTER content */
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 56px 56px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; } }
+  @media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr; gap: 36px; padding: 0 24px 40px; } }
+  .footer-brand .name {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--paper);
+    margin-bottom: 14px;
+    letter-spacing: -0.025em;
+  }
+  .footer-brand .blurb {
+    font-family: var(--body);
+    font-size: 14px;
+    line-height: 1.65;
+    color: rgba(250,250,247,0.6);
+    max-width: 320px;
+  }
+  .footer-col h4 {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lime);
+    margin-bottom: 22px;
+    font-weight: 500;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 12px; }
+  .footer-col a {
+    color: rgba(250,250,247,0.7);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--lime); }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 56px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  @media (max-width: 600px) { .footer-bottom { padding: 32px 24px 0; } }
+  .footer-bottom .copy, .footer-bottom .meta {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(250,250,247,0.4);
+  }
+  .footer-bottom .meta {
+    font-family: var(--serif);
+    font-style: italic;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 14px;
+    color: rgba(250,250,247,0.55);
+  }
+  /* dev boundaries — footer */
+  .footer-brand, .footer-col { outline: 1px dashed rgba(255,255,255,0.18); outline-offset: 8px; }
+  footer.site .dev-label { max-width: 1200px; margin: 0 auto 28px; padding: 0 56px; }
+  footer.site .dev-note { max-width: 1200px; margin: 28px auto 0; padding: 0 56px; }
+
+  /* APPLY background */
+  .apply {
+    background: var(--navy);
+    color: var(--paper);
+    padding: 140px 0;
+    position: relative;
+    overflow: hidden;
+    min-height: 50vh;
+  }
+  @media (max-width: 768px) { .apply { padding: 80px 0; } }
+  .apply::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 60%;
+    height: 100%;
+    background: radial-gradient(ellipse at top right, rgba(200,241,53,0.12), transparent 65%);
+    pointer-events: none;
+  }
+
+  /* FOOTER background */
+  footer.site {
+    background: var(--navy-deep);
+    color: rgba(250,250,247,0.7);
+    padding: 80px 0 40px;
+    min-height: 20vh;
+  }
+  @media (max-width: 768px) { footer.site { padding: 60px 0 32px; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="site">
+  <a href="#" class="brand">
+    <span class="main">EDSTELLAR</span>
+    <span class="sub">The AI Academy</span>
+  </a>
+  <div class="links"></div>
+</nav>
+
+<!-- HERO (paper-cream) -->
+<header class="hero">
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <h1 class="hero-headline">Headline placeholder <em>with italic accent.</em></h1>
+      <p class="hero-lede">Supporting lede placeholder — a sentence or two of context that sits beneath the headline and introduces the page.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-primary">Primary action <span class="arrow">→</span></a>
+        <a href="#" class="btn-secondary">Secondary action</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hv-eyebrow">Eyebrow label</div>
+      <svg viewBox="0 0 460 506" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Build, Operate, Transfer engagement model">
+        <!-- Background subtle grid -->
+        <defs>
+          <pattern id="hero-grid" width="46" height="46" patternUnits="userSpaceOnUse">
+            <path d="M 46 0 L 0 0 0 46" fill="none" stroke="rgba(10,22,40,0.05)" stroke-width="1"/>
+          </pattern>
+          <pattern id="dots-edstellar" width="6" height="6" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="3" r="0.8" fill="rgba(10,22,40,0.55)"/>
+          </pattern>
+          <pattern id="dots-mixed" width="6" height="6" patternUnits="userSpaceOnUse">
+            <circle cx="3" cy="3" r="0.8" fill="rgba(10,22,40,0.4)"/>
+            <circle cx="0" cy="0" r="0.8" fill="rgba(200,241,53,0.7)"/>
+            <circle cx="6" cy="6" r="0.8" fill="rgba(200,241,53,0.7)"/>
+          </pattern>
+        </defs>
+
+        <rect x="0" y="40" width="460" height="460" fill="url(#hero-grid)"/>
+
+        <!-- Phase I: Build -->
+        <g transform="translate(0, 60)">
+          <rect x="0" y="0" width="460" height="118" fill="#ffffff" stroke="rgba(10,22,40,0.12)" stroke-width="1" rx="4"/>
+          <rect x="0" y="0" width="460" height="3" fill="rgba(10,22,40,0.85)" rx="2"/>
+          <text x="28" y="38" font-family="DM Mono, monospace" font-size="10" font-weight="500" letter-spacing="3" fill="rgba(10,22,40,0.55)">STEP 01</text>
+          <text x="28" y="74" font-family="Sora, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.8" fill="rgba(10,22,40,0.95)">Title</text>
+          <text x="28" y="98" font-family="DM Sans, sans-serif" font-size="12" font-weight="400" fill="rgba(10,22,40,0.55)">Short description line</text>
+
+          <!-- Dot pattern at right -->
+          <rect x="370" y="34" width="60" height="60" fill="url(#dots-edstellar)" rx="2"/>
+          <text x="400" y="110" font-family="DM Mono, monospace" font-size="8" font-weight="500" letter-spacing="2" fill="rgba(10,22,40,0.5)" text-anchor="middle">LABEL</text>
+        </g>
+
+        <!-- Connector arrow 1 -->
+        <g transform="translate(225, 180)">
+          <line x1="0" y1="0" x2="0" y2="22" stroke="rgba(10,22,40,0.4)" stroke-width="1.5"/>
+          <polygon points="0,28 -4,20 4,20" fill="rgba(10,22,40,0.4)"/>
+        </g>
+
+        <!-- Phase II: Operate -->
+        <g transform="translate(0, 218)">
+          <rect x="0" y="0" width="460" height="118" fill="#ffffff" stroke="rgba(10,22,40,0.12)" stroke-width="1" rx="4"/>
+          <rect x="0" y="0" width="460" height="3" fill="rgba(10,22,40,0.85)" rx="2"/>
+          <text x="28" y="38" font-family="DM Mono, monospace" font-size="10" font-weight="500" letter-spacing="3" fill="rgba(10,22,40,0.55)">STEP 02</text>
+          <text x="28" y="74" font-family="Sora, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.8" fill="rgba(10,22,40,0.95)">Title</text>
+          <text x="28" y="98" font-family="DM Sans, sans-serif" font-size="12" font-weight="400" fill="rgba(10,22,40,0.55)">Short description line</text>
+
+          <!-- Mixed pattern at right -->
+          <rect x="370" y="34" width="60" height="60" fill="url(#dots-mixed)" rx="2"/>
+          <text x="400" y="110" font-family="DM Mono, monospace" font-size="8" font-weight="500" letter-spacing="2" fill="rgba(10,22,40,0.5)" text-anchor="middle">LABEL</text>
+        </g>
+
+        <!-- Connector arrow 2 -->
+        <g transform="translate(225, 338)">
+          <line x1="0" y1="0" x2="0" y2="22" stroke="rgba(10,22,40,0.4)" stroke-width="1.5"/>
+          <polygon points="0,28 -4,20 4,20" fill="rgba(10,22,40,0.4)"/>
+        </g>
+
+        <!-- Phase III: Transfer (lime accent, the ownership moment) -->
+        <g transform="translate(0, 376)">
+          <rect x="0" y="0" width="460" height="118" fill="#0A1628" stroke="#0A1628" stroke-width="1" rx="4"/>
+          <rect x="0" y="0" width="460" height="3" fill="#C8F135" rx="2"/>
+          <text x="28" y="38" font-family="DM Mono, monospace" font-size="10" font-weight="500" letter-spacing="3" fill="rgba(250,250,247,0.55)">STEP 03</text>
+          <text x="28" y="74" font-family="Sora, sans-serif" font-size="26" font-weight="700" letter-spacing="-0.8" fill="#C8F135">Title</text>
+          <text x="28" y="98" font-family="DM Sans, sans-serif" font-size="12" font-weight="400" fill="rgba(250,250,247,0.7)">Short description line</text>
+
+          <!-- Accent mark: solid lime square -->
+          <rect x="370" y="34" width="60" height="60" fill="#C8F135" rx="2"/>
+          <text x="400" y="110" font-family="DM Mono, monospace" font-size="8" font-weight="500" letter-spacing="2" fill="rgba(250,250,247,0.65)" text-anchor="middle">LABEL</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- IMPACT BAND (navy) -->
+<section class="impact-band">
+  <div class="container">
+    <div class="dev-label on-dark">Section 02 · Impact band · navy strip · full-width · grid 4 → 2 → 1</div>
+    <div class="impact-grid">
+      <div class="impact-cell">
+        <div class="impact-key">Key phrase one</div>
+        <div class="impact-desc">Short supporting sentence that explains this value point in one or two lines.</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-key">Key phrase two</div>
+        <div class="impact-desc">Short supporting sentence that explains this value point in one or two lines.</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-key">Key phrase three</div>
+        <div class="impact-desc">Short supporting sentence that explains this value point in one or two lines.</div>
+      </div>
+      <div class="impact-cell">
+        <div class="impact-key">Key phrase four</div>
+        <div class="impact-desc">Short supporting sentence that explains this value point in one or two lines.</div>
+      </div>
+    </div>
+    <div class="dev-note on-dark">MODE · Text only — no media
+CELL · 1fr each (4-col → 2 @900px → 1 @560px) · padding 44 × 32
+Key · DM Mono 11px · lime · uppercase · ≤ 40 chars
+Desc · DM Sans 14px · paper 72% · ≤ 120 chars
+Content · positioning keyword + 1 supporting sentence · 4 cells</div>
+  </div>
+</section>
+
+<!-- SECTION 03 (paper) · WHY / THE MANDATE -->
+<section class="block">
+  <div class="container">
+    <div class="dev-label on-light">Section 03 · paper block · container 1200 · header + two-column split</div>
+    <div class="sec-mark">01 <span class="roman">Label</span> · Section eyebrow</div>
+    <h2 class="sec-headline">Headline placeholder for the section.<em> With an italic accent clause.</em></h2>
+    <p class="sec-lede">Intro lede placeholder — two or three sentences that frame the section's argument and set up the supporting content that follows beneath it.</p>
+
+    <div class="mandate-split">
+      <div class="mandate-col-l">
+        <div class="mandate-quote">Pull-quote placeholder — a single emphatic sentence set in italic serif against the lime rule.</div>
+        <div class="mandate-attribution">Attribution label</div>
+      </div>
+      <ul class="mandate-points">
+        <li>
+          <span class="stat">00%</span>
+          <div class="body"><strong>Point lead-in placeholder.</strong>Supporting sentence that expands on the statistic and explains why it matters in one or two lines.</div>
+        </li>
+        <li>
+          <span class="stat">00%</span>
+          <div class="body"><strong>Point lead-in placeholder.</strong>Supporting sentence that expands on the statistic and explains why it matters in one or two lines.</div>
+        </li>
+        <li>
+          <span class="stat">0×</span>
+          <div class="body"><strong>Point lead-in placeholder.</strong>Supporting sentence that expands on the statistic and explains why it matters in one or two lines.</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="dev-note on-light">MODE · Text only — editorial quote + numeric stats
+SPLIT · 1fr / 1.3fr → 1fr @1000px · gap 100
+Eyebrow · DM Mono 11px · muted · uppercase · ≤ 40 chars
+Headline · Sora 600 30–52px (+ Cormorant italic em) · ≤ 70 chars
+Lede · DM Sans 15–17px · max 720px · ≤ 280 chars
+Quote · Cormorant italic 22–30px · lime rule · ≤ 160 chars
+Attribution · DM Mono 11px · uppercase · ≤ 30 chars
+Stat · Cormorant 500 44px · navy · ≤ 5 chars
+Point intro · Cormorant italic 17px · navy · ≤ 60 chars
+Point body · DM Sans 15px · ≤ 160 chars · 3 points</div>
+  </div>
+</section>
+
+<!-- SECTION 04 (navy dark) · WHAT / THE ACADEMY -->
+<section class="block dark">
+  <div class="container">
+    <div class="dev-label on-dark">Section 04 · navy dark block · header + 3-col grid + light callout</div>
+    <div class="sec-mark">02 <span class="roman">Label</span> · Section eyebrow</div>
+    <h2 class="sec-headline">Headline placeholder for this section.<em> With a longer italic accent clause that wraps.</em></h2>
+    <p class="sec-lede">Intro lede placeholder — three or four sentences that frame what this section is and is not, then set up the supporting grid of points that follows beneath it.</p>
+
+    <div class="what-grid">
+      <div class="what-cell">
+        <div class="label">Cell label</div>
+        <div class="title">Cell title placeholder, up to two lines</div>
+        <div class="body">Body placeholder — two or three sentences expanding on the cell title and explaining the point in supporting detail.</div>
+      </div>
+      <div class="what-cell">
+        <div class="label">Cell label</div>
+        <div class="title">Cell title placeholder, up to two lines</div>
+        <div class="body">Body placeholder — two or three sentences expanding on the cell title and explaining the point in supporting detail.</div>
+      </div>
+      <div class="what-cell">
+        <div class="label">Cell label</div>
+        <div class="title">Cell title placeholder, up to two lines</div>
+        <div class="body">Body placeholder — two or three sentences expanding on the cell title and explaining the point in supporting detail.</div>
+      </div>
+    </div>
+
+    <div class="depth-note">
+      <div class="depth-label">Callout label</div>
+      <div class="depth-body">Callout body placeholder — a paragraph that elaborates on the section. <strong>An emphasised clause can carry the key point in bold.</strong> Then a closing sentence rounds out the idea.</div>
+    </div>
+
+    <div class="dev-note on-dark">MODE · Text + optional icon per cell — no stock imagery
+GRID · 3 cols → 1 @900px · cell padding 40 × 36 · bordered
+Eyebrow · DM Mono 11px · paper 60% · uppercase · ≤ 40 chars
+Headline · Sora 600 30–52px (+ Cormorant italic em) · ≤ 90 chars
+Lede · DM Sans 15–17px · paper 78% · max 720px · ≤ 360 chars
+Cell label · DM Mono 11px · lime · uppercase · ≤ 30 chars
+Cell title · Sora 600 24px · paper · ≤ 60 chars
+Cell body · DM Sans 14px · paper 75% · ≤ 220 chars · 3 cells
+Callout · paper-warm box · lime rule · label DM Mono 11px ≤ 40 · body DM Sans 16px (+ bold) ≤ 320</div>
+  </div>
+</section>
+
+<!-- SECTION 05 (paper) · FRAMEWORK / THE AiCQ -->
+<section class="block">
+  <div class="container">
+    <div class="dev-label on-light">Section 05 · paper block · header + paper-warm callout + 5-col dimension grid</div>
+    <div class="sec-mark">03 <span class="roman">Framework</span> · Section eyebrow</div>
+    <h2 class="sec-headline">Framework headline placeholder.<em> With an italic accent clause.</em></h2>
+    <p class="sec-lede">Intro lede placeholder — two or three sentences that introduce the framework and explain what it measures, then hand off to the callout below.</p>
+
+    <div class="acq-block">
+      <div class="acq-mark">Callout label · subtitle</div>
+      <h3 class="acq-title">Callout headline placeholder <em>with an italic clause.</em></h3>
+      <p class="acq-explainer">Callout explainer placeholder — a paragraph describing how the framework is calculated and applied, with <strong>an emphasised phrase in bold</strong> for the key idea.</p>
+
+      <div class="acq-dimensions">
+        <div class="acq-dim">
+          <div class="dim-num">i</div>
+          <div class="dim-name">Dimension name</div>
+          <div class="dim-desc">Short description of this dimension placeholder, one or two lines explaining what it captures.</div>
+          <div class="dim-measure">
+            <div class="dim-measure-label">List label</div>
+            <ul class="dim-measure-list">
+              <li>List item placeholder</li>
+              <li>List item placeholder</li>
+              <li>List item placeholder</li>
+            </ul>
+          </div>
+          <div class="dim-measure">
+            <div class="dim-measure-label">List label</div>
+            <ul class="dim-measure-list">
+              <li>List item placeholder</li>
+              <li>List item placeholder</li>
+              <li>List item placeholder</li>
+            </ul>
+          </div>
+        </div>
+        <div class="acq-dim">
+          <div class="dim-num">ii</div>
+          <div class="dim-name">Dimension name</div>
+          <div class="dim-desc">Short description of this dimension placeholder, one or two lines explaining what it captures.</div>
+          <div class="dim-measure">
+            <div class="dim-measure-label">List label</div>
+            <ul class="dim-measure-list">
+              <li>List item placeholder</li>
+              <li>List item placeholder</li>
+              <li>List item placeholder</li>
+            </ul>
+          </div>
+          <div class="dim-measure">
+            <div class="dim-measure-label">List label</div>
+            <ul class="dim-measure-list">
+              <li>List item placeholder</li>
+              <li>List item placeholder</li>
+              <li>List item placeholder</li>
+            </ul>
+          </div>
+        </div>
+        <div class="acq-dim">
+          <div class="dim-num">iii</div>
+          <div class="dim-name">Dimension name</div>
+          <div class="dim-desc">Short description of this dimension placeholder, one or two lines explaining what it captures.</div>
+          <div class="dim-measure">
+            <div class="dim-measure-label">List label</div>
+            <ul class="dim-measure-list">
+              <li>List item placeholder</li>
+              <li>List item placeholder</li>
+              <li>List item placeholder</li>
+            </ul>
+          </div>
+          <div class="dim-measure">
+            <div class="dim-measure-label">List label</div>
+            <ul class="dim-measure-list">
+              <li>List item placeholder</li>
+              <li>List item placeholder</li>
+              <li>List item placeholder</li>
+            </ul>
+          </div>
+        </div>
+        <div class="acq-dim">
+          <div class="dim-num">iv</div>
+          <div class="dim-name">Dimension name</div>
+          <div class="dim-desc">Short description of this dimension placeholder, one or two lines explaining what it captures.</div>
+          <div class="dim-measure">
+            <div class="dim-measure-label">List label</div>
+            <ul class="dim-measure-list">
+              <li>List item placeholder</li>
+              <li>List item placeholder</li>
+              <li>List item placeholder</li>
+            </ul>
+          </div>
+          <div class="dim-measure">
+            <div class="dim-measure-label">List label</div>
+            <ul class="dim-measure-list">
+              <li>List item placeholder</li>
+              <li>List item placeholder</li>
+              <li>List item placeholder</li>
+            </ul>
+          </div>
+          <div class="dim-footnote">Optional footnote placeholder — a short italic caveat shown on a single card.</div>
+        </div>
+        <div class="acq-dim">
+          <div class="dim-num">v</div>
+          <div class="dim-name">Dimension name</div>
+          <div class="dim-desc">Short description of this dimension placeholder, one or two lines explaining what it captures.</div>
+          <div class="dim-measure">
+            <div class="dim-measure-label">List label</div>
+            <ul class="dim-measure-list">
+              <li>List item placeholder</li>
+              <li>List item placeholder</li>
+              <li>List item placeholder</li>
+            </ul>
+          </div>
+          <div class="dim-measure">
+            <div class="dim-measure-label">List label</div>
+            <ul class="dim-measure-list">
+              <li>List item placeholder</li>
+              <li>List item placeholder</li>
+              <li>List item placeholder</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dev-note on-light">MODE · Text only — framework expressed as a structured card grid
+CALLOUT · paper-warm box · lime rule · padding 64
+acq-mark · DM Mono 11px · muted · uppercase · ≤ 40 chars
+acq-title · Sora 600 28–42px (+ Cormorant italic em) · ≤ 70 chars
+acq-explainer · DM Sans 16px · muted (+ bold) · max 720px · ≤ 360 chars
+GRID · 5 cols → 3 @1400 → 2 @900 → 1 @500 · card padding 28 × 24 · lime top-rule
+dim-num · Cormorant italic 32px · lime · ≤ 4 chars
+dim-name · Sora 600 16px · ink · ≤ 30 chars
+dim-desc · DM Sans 12px · muted · ≤ 140 chars
+List label · DM Mono 9px · uppercase · ≤ 24 chars
+List item · DM Sans 11.5px · lime dash · ≤ 40 chars · ~3 per list
+Footnote (optional) · Cormorant italic 11px · muted · ≤ 120 chars · 5 cards</div>
+  </div>
+</section>
+
+<!-- SECTION 06 (paper · tinted) · RESEARCH / THE INDICES -->
+<section class="block tinted" id="research">
+  <div class="container">
+    <div class="dev-label on-light">Section 06 · paper block · subtle tint to separate from section 05 · header + 3-card grid + footnote</div>
+    <div class="sec-mark">04 <span class="roman">Research</span> · Section eyebrow</div>
+    <h2 class="sec-headline">Section headline placeholder.<em> With a longer italic accent clause.</em></h2>
+    <p class="sec-lede">Intro lede placeholder — three or four sentences that frame the research family and set up the cards that follow beneath it.</p>
+
+    <div class="indices-grid">
+      <div class="index-card featured">
+        <div class="index-tag"><span class="dot"></span>Featured · tag</div>
+        <div class="index-roman">i</div>
+        <div class="index-name">Card name placeholder</div>
+        <div class="index-frequency">Meta line · detail</div>
+        <div class="index-body">Card body placeholder — two or three sentences describing the item, with <strong>an emphasised italic-serif phrase</strong> carrying the key point.</div>
+        <div class="index-measures">Attribute: value<br>Attribute: value<br>Attribute: value</div>
+      </div>
+      <div class="index-card">
+        <div class="index-tag"><span class="dot"></span>Tag</div>
+        <div class="index-roman">ii</div>
+        <div class="index-name">Card name placeholder</div>
+        <div class="index-frequency">Meta line · detail</div>
+        <div class="index-body">Card body placeholder — two or three sentences describing the item, with <strong>an emphasised italic-serif phrase</strong> carrying the key point.</div>
+        <div class="index-measures">Attribute: value<br>Attribute: value<br>Attribute: value</div>
+      </div>
+      <div class="index-card">
+        <div class="index-tag"><span class="dot"></span>Tag</div>
+        <div class="index-roman">iii</div>
+        <div class="index-name">Card name placeholder</div>
+        <div class="index-frequency">Meta line · detail</div>
+        <div class="index-body">Card body placeholder — two or three sentences describing the item, with <strong>an emphasised italic-serif phrase</strong> carrying the key point.</div>
+        <div class="index-measures">Attribute: value<br>Attribute: value<br>Attribute: value</div>
+      </div>
+    </div>
+
+    <div class="indices-footnote">
+      <strong>Footnote lead-in.</strong> Footnote body placeholder — a short italic-serif paragraph that adds context or a caveat beneath the card grid, with the lead-in set in upright bold.
+    </div>
+
+    <div class="dev-note on-light">MODE · Text only — card grid (3 cards, 1 featured) + footnote
+BG · near-white #FFFFFF to separate from neighbouring off-white paper sections
+GRID · 3 cols → 1 @900px · gap 24 · card padding 44 × 36
+Tag · DM Mono 10px · uppercase pill (featured = navy/lime) · ≤ 18 chars
+Roman · Cormorant italic 36px · lime · ≤ 4 chars
+Name · Sora 600 24px · ink · ≤ 40 chars
+Frequency · DM Mono 10px · uppercase · ≤ 30 chars
+Body · DM Sans 14px · muted (+ italic-serif bold) · ≤ 280 chars
+Measures · DM Mono 10px · uppercase · br-separated · ≤ 3 lines
+Footnote · paper-warm box · lime rule · Cormorant italic 17px (+ upright bold) · ≤ 360 chars</div>
+  </div>
+</section>
+
+<!-- SECTION 07 (paper-warm) · WHO / FOR WHOM -->
+<section class="block warm">
+  <div class="container">
+    <div class="dev-label on-light">Section 07 · paper-warm block · header + 5-col role-card grid</div>
+    <div class="sec-mark">05 <span class="roman">Who</span> · Section eyebrow</div>
+    <h2 class="sec-headline">Section headline placeholder<em> with an italic accent clause.</em></h2>
+    <p class="sec-lede">Intro lede placeholder — two or three sentences that introduce the audiences and explain how each maps to the framework.</p>
+
+    <div class="audience-grid">
+      <div class="audience-card">
+        <div class="roman">i</div>
+        <div class="role">Role name</div>
+        <div class="scope">Scope line</div>
+        <div class="body">Card body placeholder — two or three lines describing this audience and how the engagement serves them.</div>
+      </div>
+      <div class="audience-card">
+        <div class="roman">ii</div>
+        <div class="role">Role name</div>
+        <div class="scope">Scope line</div>
+        <div class="body">Card body placeholder — two or three lines describing this audience and how the engagement serves them.</div>
+      </div>
+      <div class="audience-card">
+        <div class="roman">iii</div>
+        <div class="role">Role name</div>
+        <div class="scope">Scope line</div>
+        <div class="body">Card body placeholder — two or three lines describing this audience and how the engagement serves them.</div>
+      </div>
+      <div class="audience-card">
+        <div class="roman">iv</div>
+        <div class="role">Role name</div>
+        <div class="scope">Scope line</div>
+        <div class="body">Card body placeholder — two or three lines describing this audience and how the engagement serves them.</div>
+      </div>
+      <div class="audience-card">
+        <div class="roman">v</div>
+        <div class="role">Role name</div>
+        <div class="scope">Scope line</div>
+        <div class="body">Card body placeholder — two or three lines describing this audience and how the engagement serves them.</div>
+      </div>
+    </div>
+
+    <div class="dev-note on-light">MODE · Text only — role-card grid (5 cards)
+GRID · 5 cols → 2 @1100px → 1 @600px · 4px hairline gaps · card padding 36 × 26
+Roman · Cormorant italic 28px · lime · ≤ 4 chars
+Role · Sora 600 19px · ink · ≤ 28 chars
+Scope · DM Mono 10px · uppercase · ≤ 36 chars
+Body · DM Sans 13px · muted · ≤ 180 chars · 5 cards
+Hover · card bg → paper-warm</div>
+  </div>
+</section>
+
+<!-- SECTION 08 (navy dark) · HOW / THE ENGAGEMENT MODEL -->
+<section class="block dark" id="bot">
+  <div class="container">
+    <div class="dev-label on-dark">Section 08 · navy dark block · header + 3-step flow (step · arrow · step · arrow · step)</div>
+    <div class="sec-mark">06 <span class="roman">How</span> · Section eyebrow</div>
+    <h2 class="sec-headline">Step one. Step two. Step three.<em> The model headline placeholder.</em></h2>
+    <p class="sec-lede">Intro lede placeholder — two or three sentences that introduce the engagement model and how the three steps move from start to finish.</p>
+
+    <div class="bot-flow">
+      <div class="bot-step">
+        <div class="b-num">Phase I · label</div>
+        <div class="b-verb">Step</div>
+        <div class="b-period">Verb</div>
+        <div class="b-desc">Step description placeholder — two or three sentences describing what happens in this phase of the engagement.</div>
+      </div>
+      <div class="bot-arrow">→</div>
+      <div class="bot-step featured">
+        <div class="b-num">Phase II · label</div>
+        <div class="b-verb">Step</div>
+        <div class="b-period">Verb</div>
+        <div class="b-desc">Step description placeholder — two or three sentences describing what happens in this phase of the engagement.</div>
+      </div>
+      <div class="bot-arrow">→</div>
+      <div class="bot-step">
+        <div class="b-num">Phase III · label</div>
+        <div class="b-verb">Step</div>
+        <div class="b-period">Verb</div>
+        <div class="b-desc">Step description placeholder — two or three sentences describing what happens in this phase of the engagement.</div>
+      </div>
+    </div>
+
+    <div class="dev-note on-dark">MODE · Text only — 3-step horizontal flow (middle step featured)
+FLOW · 1fr · 60px arrow · 1fr · 60px arrow · 1fr → stacks to 1 col @900px (arrows hidden)
+STEP · translucent card · lime top-rule · padding 44 × 36 · featured = solid lime / navy text
+b-num · DM Mono 10px · lime (navy on featured) · uppercase · ≤ 24 chars
+b-verb · Sora 700 48px · paper (navy on featured) · ≤ 12 chars
+b-period · DM Mono 11px · uppercase · ≤ 16 chars
+b-desc · DM Sans 14px · paper 78% (navy on featured) · top-ruled · ≤ 220 chars · 3 steps
+Arrow · Cormorant 36px · lime · → (hidden on mobile)</div>
+  </div>
+</section>
+
+<!-- SECTION 09 (paper) · CURRICULUM / THE THREE TRACKS -->
+<section class="block" id="curriculum">
+  <div class="container">
+    <div class="dev-label on-light">Section 09 · paper block · header + 3-col path cards (middle featured navy)</div>
+    <div class="sec-mark">07 <span class="roman">Curriculum</span> · Section eyebrow</div>
+    <h2 class="sec-headline">Section headline placeholder.<em> With an italic accent clause.</em></h2>
+    <p class="sec-lede">Intro lede placeholder — three or four sentences that introduce the learning paths and how each is calibrated to its audience.</p>
+
+    <div class="paths-academic">
+      <div class="path-academic">
+        <span class="level-pill">Path I · pill</span>
+        <div class="roman">i</div>
+        <div class="path-name">Path name</div>
+        <div class="path-audience">Audience · scope line</div>
+        <div class="path-body">Path body placeholder — three or four sentences describing this learning path, its audience, and what it covers.</div>
+        <div class="module-summary">
+          Detail line<br>
+          Detail line<br>
+          Detail line<br>
+          Detail line
+        </div>
+      </div>
+      <div class="path-academic featured">
+        <span class="level-pill">Path II · pill</span>
+        <div class="roman">ii</div>
+        <div class="path-name">Path name</div>
+        <div class="path-audience">Audience · scope line</div>
+        <div class="path-body">Path body placeholder — three or four sentences describing this learning path, its audience, and what it covers.</div>
+        <div class="module-summary">
+          Detail line<br>
+          Detail line<br>
+          Detail line<br>
+          Detail line
+        </div>
+      </div>
+      <div class="path-academic">
+        <span class="level-pill">Path III · pill</span>
+        <div class="roman">iii</div>
+        <div class="path-name">Path name</div>
+        <div class="path-audience">Audience · scope line</div>
+        <div class="path-body">Path body placeholder — three or four sentences describing this learning path, its audience, and what it covers.</div>
+        <div class="module-summary">
+          Detail line<br>
+          Detail line<br>
+          Detail line<br>
+          Detail line
+        </div>
+      </div>
+    </div>
+
+    <div class="dev-note on-light">MODE · Text only — 3-col path cards (middle featured navy)
+GRID · 3 cols → 1 @900px · gap 24 · card padding 44 × 36
+Pill · DM Mono 10px · uppercase outline pill (featured = lime fill) · ≤ 22 chars
+Roman · Cormorant italic 36px · lime · ≤ 4 chars
+Name · Sora 600 26px · ink (paper on featured) · ≤ 30 chars
+Audience · DM Mono 11px · uppercase · ≤ 44 chars
+Body · DM Sans 14px · muted · bottom-ruled · ≤ 280 chars
+Module summary · DM Mono 11px · uppercase · br-separated · ≤ 4 lines · 3 cards</div>
+  </div>
+</section>
+
+<!-- SECTION 10 (paper · tinted near-white) · INDUSTRIES / BY SECTOR -->
+<section class="block tinted">
+  <div class="container">
+    <div class="dev-label on-light">Section 10 · paper block · near-white tint to separate from section 09 · header + 3-col bordered grid</div>
+    <div class="sec-mark">08 <span class="roman">Industries</span> · Section eyebrow</div>
+    <h2 class="sec-headline">Section headline placeholder.<em> With an italic accent clause.</em></h2>
+    <p class="sec-lede">Intro lede placeholder — three or four sentences that frame how the offering adapts across sectors, then set up the grid below.</p>
+
+    <div class="industries-grid">
+      <div class="industry-cell">
+        <div class="ind-name">Sector name</div>
+        <div class="ind-body">Cell body placeholder — two or three sentences describing how the offering applies to this sector.</div>
+      </div>
+      <div class="industry-cell">
+        <div class="ind-name">Sector name</div>
+        <div class="ind-body">Cell body placeholder — two or three sentences describing how the offering applies to this sector.</div>
+      </div>
+      <div class="industry-cell">
+        <div class="ind-name">Sector name</div>
+        <div class="ind-body">Cell body placeholder — two or three sentences describing how the offering applies to this sector.</div>
+      </div>
+      <div class="industry-cell">
+        <div class="ind-name">Sector name</div>
+        <div class="ind-body">Cell body placeholder — two or three sentences describing how the offering applies to this sector.</div>
+      </div>
+      <div class="industry-cell">
+        <div class="ind-name">Sector name</div>
+        <div class="ind-body">Cell body placeholder — two or three sentences describing how the offering applies to this sector.</div>
+      </div>
+      <div class="industry-cell">
+        <div class="ind-name">Sector name</div>
+        <div class="ind-body">Cell body placeholder — two or three sentences describing how the offering applies to this sector.</div>
+      </div>
+    </div>
+
+    <div class="dev-note on-light">MODE · Text only — 3-col bordered sector grid (6 cells)
+BG · near-white #FFFFFF to separate from neighbouring off-white paper sections
+GRID · 3 cols → 2 @900px → 1 @600px · hairline borders · cell padding 34 × 30
+Name · Sora 600 19px · ink · ≤ 32 chars
+Body · DM Sans 14px · muted · ≤ 220 chars · 6 cells
+Hover · cell bg → paper-warm</div>
+  </div>
+</section>
+
+<!-- SECTION 11 (paper-warm) · MODES / DELIVERY & INTERVENTION -->
+<section class="block warm">
+  <div class="container">
+    <div class="dev-label on-light">Section 11 · paper-warm block · header + 3-col mode-card grid (6 cards, each led by a stat)</div>
+    <div class="sec-mark">09 <span class="roman">Modes</span> · Section eyebrow</div>
+    <h2 class="sec-headline">Section headline placeholder.<em> With a longer italic accent clause.</em></h2>
+    <p class="sec-lede">Intro lede placeholder — two or three sentences that introduce the delivery modes and why the mix is deliberate.</p>
+
+    <div class="modes-grid">
+      <div class="mode-card">
+        <div class="mode-pct">00%</div>
+        <div class="mode-of">Stat label</div>
+        <div class="mode-name">Mode name placeholder</div>
+        <div class="mode-desc">Mode description placeholder — one to three sentences describing this delivery mode and where it applies.</div>
+      </div>
+      <div class="mode-card">
+        <div class="mode-pct">00%</div>
+        <div class="mode-of">Stat label</div>
+        <div class="mode-name">Mode name placeholder</div>
+        <div class="mode-desc">Mode description placeholder — one to three sentences describing this delivery mode and where it applies.</div>
+      </div>
+      <div class="mode-card">
+        <div class="mode-pct">00%</div>
+        <div class="mode-of">Stat label</div>
+        <div class="mode-name">Mode name placeholder</div>
+        <div class="mode-desc">Mode description placeholder — one to three sentences describing this delivery mode and where it applies.</div>
+      </div>
+      <div class="mode-card">
+        <div class="mode-pct">000</div>
+        <div class="mode-of">Stat label</div>
+        <div class="mode-name">Mode name placeholder</div>
+        <div class="mode-desc">Mode description placeholder — one to three sentences describing this delivery mode and where it applies.</div>
+      </div>
+      <div class="mode-card">
+        <div class="mode-pct">Word</div>
+        <div class="mode-of">Stat label</div>
+        <div class="mode-name">Mode name placeholder</div>
+        <div class="mode-desc">Mode description placeholder — one to three sentences describing this delivery mode and where it applies.</div>
+      </div>
+      <div class="mode-card">
+        <div class="mode-pct">Word</div>
+        <div class="mode-of">Stat label</div>
+        <div class="mode-name">Mode name placeholder</div>
+        <div class="mode-desc">Mode description placeholder — one to three sentences describing this delivery mode and where it applies.</div>
+      </div>
+    </div>
+
+    <div class="dev-note on-light">MODE · Text only — mode-card grid (6 cards, each led by a stat)
+GRID · 3 cols → 2 @900px → 1 @500px · 4px hairline gaps · card padding 32 × 28
+Stat · Cormorant 500 36px · lime · ≤ 8 chars (pct or short word)
+Stat label · DM Mono 10px · uppercase · ≤ 24 chars
+Name · Sora 600 19px · ink · ≤ 36 chars
+Desc · DM Sans 13px · muted · ≤ 220 chars · 6 cards</div>
+  </div>
+</section>
+
+<!-- SECTION 12 (navy dark) · TIMELINE / THE ENGAGEMENT JOURNEY -->
+<section class="block dark">
+  <div class="container">
+    <div class="dev-label on-dark">Section 12 · navy dark block · header + vertical timeline (tag + body rows)</div>
+    <div class="sec-mark">10 <span class="roman">Timeline</span> · Section eyebrow</div>
+    <h2 class="sec-headline">Section headline placeholder.<em> With an italic accent clause.</em></h2>
+    <p class="sec-lede">Intro lede placeholder — three or four sentences that frame the journey, its overall length, and how the stages sequence.</p>
+
+    <div class="timeline">
+      <div class="timeline-row">
+        <span class="phase-tag">Phase · stage</span>
+        <div class="body"><strong>Row lead-in placeholder</strong>Row body placeholder — one or two sentences describing what happens at this stage of the journey.</div>
+      </div>
+      <div class="timeline-row">
+        <span class="phase-tag">Phase · stage</span>
+        <div class="body"><strong>Row lead-in placeholder</strong>Row body placeholder — one or two sentences describing what happens at this stage of the journey.</div>
+      </div>
+      <div class="timeline-row">
+        <span class="phase-tag">Phase · stage</span>
+        <div class="body"><strong>Row lead-in placeholder</strong>Row body placeholder — one or two sentences describing what happens at this stage of the journey.</div>
+      </div>
+      <div class="timeline-row">
+        <span class="phase-tag">Phase · stage</span>
+        <div class="body"><strong>Row lead-in placeholder</strong>Row body placeholder — one or two sentences describing what happens at this stage of the journey.</div>
+      </div>
+      <div class="timeline-row">
+        <span class="phase-tag">Phase · stage</span>
+        <div class="body"><strong>Row lead-in placeholder</strong>Row body placeholder — one or two sentences describing what happens at this stage of the journey.</div>
+      </div>
+    </div>
+
+    <div class="dev-note on-dark">MODE · Text only — vertical timeline (repeatable tag + body rows)
+ROW · 160px tag column / 1fr body → stacks @800px · hairline separators
+Phase tag · DM Mono 10px · lime pill · uppercase · ≤ 22 chars
+Lead-in (strong) · Sora 600 17px · paper · block · ≤ 60 chars
+Body · DM Sans 14px · paper 78% · ≤ 180 chars · rows repeatable (5–8 typical)</div>
+  </div>
+</section>
+
+<!-- SECTION 13 (navy dark · tinted navy-soft) · FACULTY / THE BENCH -->
+<section class="block dark tinted" id="faculty">
+  <div class="container">
+    <div class="dev-label on-dark">Section 13 · navy dark block · navy-soft variation to separate from section 12 · header + intro callout + 2-col arch grid + note</div>
+    <div class="sec-mark">11 <span class="roman">Who</span> · Section eyebrow</div>
+    <h2 class="sec-headline">Section headline placeholder.<em> With a longer italic accent clause.</em></h2>
+
+    <div class="bench-intro">
+      <div class="bi-title">Intro callout title</div>
+      <div class="bi-body">Intro callout body placeholder — two or three sentences that set up the architecture below and explain the approach.</div>
+    </div>
+
+    <div class="bench-arch-grid">
+      <div class="bench-card">
+        <div class="roman">i</div>
+        <div class="layer">Layer I · label</div>
+        <div class="role">Role title placeholder</div>
+        <div class="count">Count / qualifier line</div>
+        <div class="desc">Card description placeholder — two or three sentences describing this layer and its role in the engagement.</div>
+        <ul class="creds">
+          <li>Credential line placeholder</li>
+          <li>Credential line placeholder</li>
+          <li>Credential line placeholder</li>
+          <li>Credential line placeholder</li>
+        </ul>
+      </div>
+      <div class="bench-card">
+        <div class="roman">ii</div>
+        <div class="layer">Layer II · label</div>
+        <div class="role">Role title placeholder</div>
+        <div class="count">Count / qualifier line</div>
+        <div class="desc">Card description placeholder — two or three sentences describing this layer and its role in the engagement.</div>
+        <ul class="creds">
+          <li>Credential line placeholder</li>
+          <li>Credential line placeholder</li>
+          <li>Credential line placeholder</li>
+          <li>Credential line placeholder</li>
+        </ul>
+      </div>
+      <div class="bench-card featured">
+        <div class="roman">iii</div>
+        <div class="layer">Layer III · label</div>
+        <div class="role">Role title placeholder</div>
+        <div class="count">Count / qualifier line</div>
+        <div class="desc">Card description placeholder — two or three sentences describing this layer, with <em>an italic-serif emphasis clause.</em></div>
+        <ul class="creds">
+          <li>Credential line placeholder</li>
+          <li>Credential line placeholder</li>
+          <li>Credential line placeholder</li>
+          <li>Credential line placeholder</li>
+        </ul>
+      </div>
+      <div class="bench-card">
+        <div class="roman">iv</div>
+        <div class="layer">Layer IV · label</div>
+        <div class="role">Role title placeholder</div>
+        <div class="count">Count / qualifier line</div>
+        <div class="desc">Card description placeholder — two or three sentences describing this layer and its role in the engagement.</div>
+        <ul class="creds">
+          <li>Credential line placeholder</li>
+          <li>Credential line placeholder</li>
+          <li>Credential line placeholder</li>
+          <li>Credential line placeholder</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bench-note">
+      <strong>Note lead-in.</strong> Closing note placeholder — an italic-serif paragraph that adds context beneath the grid, with the lead-in set in upright bold.
+    </div>
+
+    <div class="dev-note on-dark">MODE · Text only — intro callout + 2-col architecture grid (1 featured light) + closing note
+BG · #0D1A2E — barely-lifted navy to subtly separate from neighbouring dark sections
+INTRO · translucent box · lime rule · title Sora 600 20px ≤ 40 · body DM Sans 14px ≤ 280
+GRID · 2 cols → 1 @800px · gap 24 · card padding 36 × 32 · featured = light/paper card
+Roman · Cormorant italic 24px · lime (navy on featured) · ≤ 4 chars
+Layer · DM Mono 10px · paper 60% · uppercase · ≤ 30 chars
+Role · Sora 600 22px · paper (ink on featured) · ≤ 36 chars
+Count · DM Mono 11px · uppercase · bottom-ruled · ≤ 60 chars
+Desc · DM Sans 14px · paper 78% (+ italic-serif em) · ≤ 220 chars
+Creds · DM Sans 12px · lime-dash list · ≤ 70 chars each · ~4 per card · 4 cards
+Note · translucent box · Cormorant italic 17px (+ upright bold) · ≤ 360 chars</div>
+  </div>
+</section>
+
+<!-- SECTION 14 (paper) · CERTIFICATION / THE STANDARD -->
+<section class="block" id="standard">
+  <div class="container">
+    <div class="dev-label on-light">Section 14 · paper block · header + standard panel (emblem + title + 5-col dim grid)</div>
+    <div class="sec-mark">12 <span class="roman">Certification</span> · Section eyebrow</div>
+    <h2 class="sec-headline">Section headline placeholder.<em> With a longer italic accent clause.</em></h2>
+
+    <div class="standard-block">
+      <div class="standard-emblem">
+        <span class="dot"></span>
+        <span class="text">Emblem label placeholder</span>
+      </div>
+      <h3 class="s-title">Panel title placeholder, with <em>an italic-serif emphasis clause that carries the key idea.</em></h3>
+      <p class="s-sub">Panel subtitle placeholder — two or three sentences elaborating on the certification and how it is awarded and maintained.</p>
+
+      <div class="standard-dims">
+        <div class="standard-dim">
+          <div class="roman">i</div>
+          <div class="name">Dimension name</div>
+          <div class="desc">Short description placeholder, one or two lines.</div>
+        </div>
+        <div class="standard-dim">
+          <div class="roman">ii</div>
+          <div class="name">Dimension name</div>
+          <div class="desc">Short description placeholder, one or two lines.</div>
+        </div>
+        <div class="standard-dim">
+          <div class="roman">iii</div>
+          <div class="name">Dimension name</div>
+          <div class="desc">Short description placeholder, one or two lines.</div>
+        </div>
+        <div class="standard-dim">
+          <div class="roman">iv</div>
+          <div class="name">Dimension name</div>
+          <div class="desc">Short description placeholder, one or two lines.</div>
+        </div>
+        <div class="standard-dim">
+          <div class="roman">v</div>
+          <div class="name">Dimension name</div>
+          <div class="desc">Short description placeholder, one or two lines.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dev-note on-light">MODE · Text only — certification panel (emblem + title + 5-col dimension grid)
+PANEL · paper card · 1px border · lime radial glow top-right · padding 80 × 56
+Emblem · navy-outline pill · lime dot · DM Mono 11px text · ≤ 32 chars
+s-title · Sora 600 24–34px (+ Cormorant italic em) · max 800px · ≤ 200 chars
+s-sub · DM Sans 15px · muted · max 720px · ≤ 280 chars
+DIMS · 5 cols → 2 @1000px → 1 @600px · gap 12 · paper-warm cards · lime left-rule
+Roman · Cormorant italic 18px · navy · ≤ 4 chars
+Name · Sora 600 15px · ink · ≤ 30 chars
+Desc · DM Sans 12px · muted · ≤ 120 chars · 5 dims</div>
+  </div>
+</section>
+
+<!-- SECTION 15 (paper-warm) · BENEFITS / TWO EXPERIENCES -->
+<section class="block warm">
+  <div class="container">
+    <div class="dev-label on-light">Section 15 · paper-warm block · header + 2-col benefit columns (numbered points)</div>
+    <div class="sec-mark">13 <span class="roman">Benefits</span> · Section eyebrow</div>
+    <h2 class="sec-headline">Section headline placeholder.<em> With an italic accent clause.</em></h2>
+    <p class="sec-lede">Intro lede placeholder — two or three sentences that frame the two perspectives the engagement serves.</p>
+
+    <div class="benefits-split">
+      <div class="benefit-col">
+        <div class="col-eyebrow">Column eyebrow</div>
+        <h3 class="col-title">Column title placeholder.</h3>
+        <ul>
+          <li>
+            <span class="n">i</span>
+            <div class="body"><strong>Point lead-in placeholder</strong>Supporting sentence that expands on the point in one or two lines.</div>
+          </li>
+          <li>
+            <span class="n">ii</span>
+            <div class="body"><strong>Point lead-in placeholder</strong>Supporting sentence that expands on the point in one or two lines.</div>
+          </li>
+          <li>
+            <span class="n">iii</span>
+            <div class="body"><strong>Point lead-in placeholder</strong>Supporting sentence that expands on the point in one or two lines.</div>
+          </li>
+          <li>
+            <span class="n">iv</span>
+            <div class="body"><strong>Point lead-in placeholder</strong>Supporting sentence that expands on the point in one or two lines.</div>
+          </li>
+        </ul>
+      </div>
+      <div class="benefit-col">
+        <div class="col-eyebrow">Column eyebrow</div>
+        <h3 class="col-title">Column title placeholder.</h3>
+        <ul>
+          <li>
+            <span class="n">i</span>
+            <div class="body"><strong>Point lead-in placeholder</strong>Supporting sentence that expands on the point in one or two lines.</div>
+          </li>
+          <li>
+            <span class="n">ii</span>
+            <div class="body"><strong>Point lead-in placeholder</strong>Supporting sentence that expands on the point in one or two lines.</div>
+          </li>
+          <li>
+            <span class="n">iii</span>
+            <div class="body"><strong>Point lead-in placeholder</strong>Supporting sentence that expands on the point in one or two lines.</div>
+          </li>
+          <li>
+            <span class="n">iv</span>
+            <div class="body"><strong>Point lead-in placeholder</strong>Supporting sentence that expands on the point in one or two lines.</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dev-note on-light">MODE · Text only — 2-col benefit columns (numbered points)
+SPLIT · 1fr / 1fr → 1fr @900px · gap 48 · paper-warm cols · lime top-rule · padding 48 × 40
+Col eyebrow · DM Mono 11px · muted · uppercase · ≤ 36 chars
+Col title · Sora 600 26px · ink · ≤ 50 chars
+Point n · Cormorant italic 18px · lime on navy circle · ≤ 4 chars
+Point lead-in (strong) · Sora 600 16px · navy · block · ≤ 40 chars
+Point body · DM Sans 14px · ink · ≤ 180 chars · ~4 per col · 2 cols</div>
+  </div>
+</section>
+
+<!-- SECTION 16 (paper) · COUNCIL / EXPERT ADVISORY -->
+<section class="block">
+  <div class="container container-narrow">
+    <div class="dev-label on-light">Section 16 · paper block · narrow container · header + centred council frame</div>
+    <div class="sec-mark">14 <span class="roman">Council</span> · Section eyebrow</div>
+    <h2 class="sec-headline">Section headline placeholder.<em> With an italic accent clause.</em></h2>
+
+    <div class="council-frame">
+      <div class="council-eyebrow">Status eyebrow</div>
+      <h3 class="council-title">Council title placeholder — an italic-serif statement describing the advisory body and its purpose, set centred within the frame.</h3>
+      <p class="council-body">Council body placeholder — two or three sentences describing the council's remit, terms, and how seats are appointed.</p>
+    </div>
+
+    <div class="dev-note on-light">MODE · Text only — centred advisory frame
+CONTAINER · narrow (max 920px) · centred text
+FRAME · paper-cream box · padding 64 × 56 · centred
+Eyebrow · DM Mono 11px · muted · uppercase · ≤ 24 chars
+Title · Cormorant italic 22–30px · ink · max 760px · ≤ 220 chars
+Body · DM Sans 15px · muted · max 680px · ≤ 280 chars</div>
+  </div>
+</section>
+
+<!-- SECTION 17 · APPLY / ENGAGE (navy CTA) -->
+<section class="apply">
+  <div class="container apply-inner">
+    <div class="dev-label on-dark">Section 17 · navy CTA · eyebrow + headline + lede + 3 action cards</div>
+    <div class="apply-eyebrow">CTA eyebrow</div>
+    <h2>Closing headline placeholder <em>with an italic accent</em> to invite the next step.</h2>
+    <p>Closing lede placeholder — two or three sentences that summarise the offer and explain the pathways below.</p>
+
+    <div class="apply-actions">
+      <a href="#" class="apply-action">
+        <div class="num">i</div>
+        <div class="title">Action title placeholder</div>
+        <div class="desc">Action description placeholder — one or two sentences describing this pathway.</div>
+        <div class="arrow">Action label →</div>
+      </a>
+      <a href="#" class="apply-action">
+        <div class="num">ii</div>
+        <div class="title">Action title placeholder</div>
+        <div class="desc">Action description placeholder — one or two sentences describing this pathway.</div>
+        <div class="arrow">Action label →</div>
+      </a>
+      <a href="#" class="apply-action">
+        <div class="num">iii</div>
+        <div class="title">Action title placeholder</div>
+        <div class="desc">Action description placeholder — one or two sentences describing this pathway.</div>
+        <div class="arrow">Action label →</div>
+      </a>
+    </div>
+
+    <div class="dev-note on-dark">MODE · Text only — closing CTA + 3 action cards (links / mailto)
+BG · navy + lime radial glow top-right
+Eyebrow · DM Mono 11px · lime · uppercase · ≤ 24 chars
+Headline · Sora 600 32–56px (+ Cormorant italic lime em) · ≤ 70 chars
+Lede · DM Sans 17px · paper 82% · max 680px · ≤ 220 chars
+ACTIONS · 3 cols → 1 @800px · gap 16 · translucent cards · hover lime border
+Num · Cormorant italic 28px · lime · ≤ 4 chars
+Title · Sora 600 19px · paper · ≤ 36 chars
+Desc · DM Sans 13px · paper 70% · ≤ 160 chars
+Arrow · DM Mono 11px · lime · uppercase · ≤ 22 chars · 3 cards</div>
+  </div>
+</section>
+
+<!-- FOOTER (navy-deep) -->
+<footer class="site">
+  <div class="dev-label on-dark">Footer · navy-deep · 4-col grid (brand + 3 link columns) + bottom bar</div>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="name">Brand name</div>
+      <p class="blurb">Footer blurb placeholder — one or two sentences positioning the brand, set in muted body type.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Column heading</h4>
+      <ul>
+        <li><a href="#">Link placeholder</a></li>
+        <li><a href="#">Link placeholder</a></li>
+        <li><a href="#">Link placeholder</a></li>
+        <li><a href="#">Link placeholder</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Column heading</h4>
+      <ul>
+        <li><a href="#">Link placeholder</a></li>
+        <li><a href="#">Link placeholder</a></li>
+        <li><a href="#">Link placeholder</a></li>
+        <li><a href="#">Link placeholder</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Column heading</h4>
+      <ul>
+        <li><a href="#">Link placeholder</a></li>
+        <li><a href="#">Link placeholder</a></li>
+        <li><a href="#">Link placeholder</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="copy">© Year · Copyright line placeholder</div>
+    <div class="meta">Italic tagline placeholder</div>
+  </div>
+  <div class="dev-note on-dark">MODE · Text only — brand + link columns + bottom bar
+GRID · 1.4fr / 1fr / 1fr / 1fr → 2-col @900px → 1-col @600px · gap 48 · bottom-ruled
+Brand name · Sora 700 22px · paper · ≤ 24 chars
+Blurb · DM Sans 14px · paper 60% · max 320px · ≤ 160 chars
+Col heading · DM Mono 10px · lime · uppercase · ≤ 20 chars
+Link · DM Sans 14px · paper 70% (hover lime) · ≤ 36 chars · 3–4 per col
+Bottom · copy DM Mono 10px uppercase · meta Cormorant italic 14px · paper 40–55%</div>
+</footer>
+
+</body>
+</html>
