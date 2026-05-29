@@ -13,6 +13,9 @@
 # testing
 /coverage
 
+# local dev logs
+dev.log
+
 # next.js
 /.next/
 /out/
